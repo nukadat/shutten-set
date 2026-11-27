@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>出店セット｜値札・価格表・在庫表</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">オフラインで使える出店準備ツール</p><h1>出店セット</h1></div>
+    <div class="header-actions"><button id="demoButton" class="secondary">デモを読み込む</button><button id="clearButton" class="quiet">商品をすべて削除</button></div>
+  </header>
+  <main class="workspace">
+    <section class="editor panel" aria-labelledby="editorTitle">
+      <div class="section-head"><div><p class="eyebrow">1 · 商品データ</p><h2 id="editorTitle">商品を登録</h2></div><span id="rowCount" class="count">0 / 500 件</span></div>
+      <form id="productForm" class="product-form">
+        <label class="field"><span>商品ID</span><input id="productId" maxlength="40" placeholder="自動で付与" autocomplete="off"></label>
+        <label class="field name-field"><span>商品名 <b>必須</b></span><input id="productName" maxlength="120" required placeholder="例：手編みコースター" autocomplete="off"></label>
+        <label class="field"><span>税込単価 <small>円・整数</small></span><input id="unitPrice" type="number" min="0" max="1000000" step="1" required value="800"></label>
+        <label class="field"><span>持込数 <small>個</small></span><input id="carried" type="number" min="0" max="1000000" step="1" required value="5"></label>
+        <label class="field"><span>販売数 <small>個</small></span><input id="sold" type="number" min="0" max="1000000" step="1" required value="0"></label>
+        <button class="primary add-button" type="submit">商品を追加</button>
+      </form>
+      <div class="toolbar">
+        <div class="button-group"><button id="templateButton" class="secondary">CSVテンプレート</button><button id="exportCsvButton" class="secondary">CSVを書き出す</button><button id="backupButton" class="secondary">JSONバックアップ</button></div>
+        <div class="button-group"><label class="file-button secondary" for="csvInput">CSVを取り込む</label><input id="csvInput" type="file" accept=".csv,text/csv" hidden><label class="file-button secondary" for="jsonInput">バックアップを復元</label><input id="jsonInput" type="file" accept=".json,application/json" hidden></div>
+      </div>
+      <p class="hint">CSV形式・各商品の項目・CSV内の重複IDは事前に検査します。確認後に既存商品とのID重複と合計件数を検査します。取込は既存商品への追加です。CSV列：id,name,price,carried,sold。最大500件・1MB。</p>
+      <p class="hint" role="note">再読み込み・終了で入力内容は消えます。必要な内容はCSV/JSONで保存してください。</p>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>商品名</th><th>単価</th><th>持込</th><th>販売</th><th>残数</th><th>売上</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="productRows"></tbody></table></div>
+      <p class="hint validation-help">赤く表示された行は確認が必要です（販売数が持込数を超過、負数、または計算範囲超過）。不正な行は合計から除外します。</p>
+      <div class="totals" aria-live="polite"><div><span>販売点数</span><strong id="totalSold">0</strong></div><div><span>残数</span><strong id="totalRemaining">0</strong></div><div><span>売上</span><strong id="totalRevenue">¥0</strong></div><div><span>確認が必要</span><strong id="invalidCount">0</strong></div></div>
+      <p id="totalWarning" class="hint notice error" role="status" aria-live="polite"></p>
+      <p class="hint footnote">金額は入力した税込単価 × 販売数です。税額計算や会計処理は行いません。入力値はこの画面内だけで扱い、外部へ送信しません。</p>
+    </section>
+    <section class="preview panel" aria-labelledby="previewTitle">
+      <div class="section-head"><div><p class="eyebrow">2 · 印刷プレビュー</p><h2 id="previewTitle">出力を確認</h2></div><button id="printButton" class="primary print-button">印刷する</button></div>
+      <div class="tabs" role="tablist" aria-label="印刷プレビューの種類">
+        <button class="tab active" role="tab" aria-selected="true" data-view="tags">値札</button><button class="tab" role="tab" aria-selected="false" data-view="prices">価格表</button><button class="tab" role="tab" aria-selected="false" data-view="stock">在庫表</button>
+      </div>
+      <p id="printError" class="print-error" aria-live="polite"></p>
+      <div id="paper" class="paper" aria-live="polite"></div>
+      <p class="hint preview-hint">印刷画面では操作欄を隠し、選択中の出力だけを印刷します。用紙サイズはブラウザーの印刷設定で選べます。</p>
+    </section>
+  </main>
+  <footer>出店セット · ローカル専用 · 外部通信・ログイン・広告なし</footer>
+  <script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>
